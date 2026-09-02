@@ -4133,7 +4133,14 @@
 													"type": "string"
 												},
 												"author": {
-													"type": "string"
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
 												},
 												"robots": {
 													"type": "null"
@@ -4142,10 +4149,24 @@
 													"type": "string"
 												},
 												"engine": {
-													"type": "string"
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
 												},
 												"revision": {
-													"type": "string"
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
 												},
 												"image": {
 													"type": "null"

@@ -1003,11 +1003,11 @@ export interface paths {
 								title: string
 								keywords: string
 								description: string
-								author: string
+								author: string | null
 								robots: null
 								copyright: string
-								engine: string
-								revision: string
+								engine: string | null
+								revision: string | null
 								image: null
 								image_alt: null
 								location: null

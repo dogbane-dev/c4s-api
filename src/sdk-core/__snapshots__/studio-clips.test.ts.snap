@@ -2,7 +2,7 @@
 
 exports[`studio clips fetches with all options provided - TRB 1`] = `
 {
-  "avatarSrc": "https://imagecdn.clips4sale.com/accounts99/254031/assets/avatar/avatar_md_20685.jpg",
+  "avatarSrc": "https://imagecdn.clips4sale.com/accounts99/254031/assets/avatar/avatar_md_237433.jpg",
   "bannerSrc": "https://imagecdn.clips4sale.com/accounts99/254031/assets/banner/banner_md_28779.jpg",
   "bannerSrcset": [
     {
@@ -92,6 +92,11 @@ exports[`studio clips fetches with all options provided - TRB 1`] = `
       "id": 981,
       "link": "/studio/254031/tatti-roana-bondage/Cat981-office-domination/Page1/recommended/Limit24",
       "name": "OFFICE DOMINATION",
+    },
+    {
+      "id": 491,
+      "link": "/studio/254031/tatti-roana-bondage/Cat491-slut-training/Page1/recommended/Limit24",
+      "name": "SLUT TRAINING",
     },
     {
       "id": 486,
@@ -683,7 +688,7 @@ exports[`studio clips fetches all options + specific category - TT 1`] = `
 
 exports[`studio clips fetches without slug provided - handles remix redirect 1`] = `
 {
-  "avatarSrc": "https://imagecdn.clips4sale.com/accounts99/254031/assets/avatar/avatar_md_20685.jpg",
+  "avatarSrc": "https://imagecdn.clips4sale.com/accounts99/254031/assets/avatar/avatar_md_237433.jpg",
   "bannerSrc": "https://imagecdn.clips4sale.com/accounts99/254031/assets/banner/banner_md_28779.jpg",
   "bannerSrcset": [
     {
@@ -773,6 +778,11 @@ exports[`studio clips fetches without slug provided - handles remix redirect 1`]
       "id": 981,
       "link": "/studio/254031/tatti-roana-bondage/Cat981-office-domination/Page1/recommended/Limit10",
       "name": "OFFICE DOMINATION",
+    },
+    {
+      "id": 491,
+      "link": "/studio/254031/tatti-roana-bondage/Cat491-slut-training/Page1/recommended/Limit10",
+      "name": "SLUT TRAINING",
     },
     {
       "id": 486,
