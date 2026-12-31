@@ -39,6 +39,23 @@ export const expectMatchesSchema = <T>(
 	return parseResult.data
 }
 
+/**
+ * Asserts the copyright ends with the current year, then replaces the year with
+ * a placeholder so snapshots do not break every January.
+ */
+export const expectCurrentCopyrightYear = (meta: {
+	copyright?: string | null
+}): void => {
+	const site = 'https://www.clips4sale.com'
+	// allow a day either side, since the site may be in another timezone
+	const day = 24 * 60 * 60 * 1000
+	const validCopyrights = [-day, 0, day].map(
+		(offset) => `${site} ${new Date(Date.now() + offset).getFullYear()}`,
+	)
+	expect(validCopyrights).toContain(meta.copyright as string)
+	meta.copyright = `${site} <year>`
+}
+
 type MockedClient = C4SClient & { fetch: Mock<typeof globalThis.fetch> }
 export const getMockClient = (): MockedClient => {
 	const mockFetch = mock(fetch)

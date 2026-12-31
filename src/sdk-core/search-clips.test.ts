@@ -36,7 +36,8 @@ const performerCases = enumerateTestCases<SearchC4SClipsParams>({
 			performer: 351815,
 		},
 		{
-			performer: [56078, 365101],
+			// multiple performers are ANDed, so these two must appear together in clips
+			performer: [351815, 345693],
 		},
 	],
 	disableSpellcheck: [false],

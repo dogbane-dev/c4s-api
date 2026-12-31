@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import { CategoryInfoResponseSchema } from '../open-api/zod'
-import { expectMatchesSchema, getMockClient } from '../utils/testing'
+import {
+	expectCurrentCopyrightYear,
+	expectMatchesSchema,
+	getMockClient,
+} from '../utils/testing'
 import { baseGetC4SCategoryDetails } from './category-details'
 
 describe('category details', () => {
@@ -43,6 +47,15 @@ describe('category details', () => {
 		expect(totals.clips).toBeNumber()
 		expect(totals.stores).toBeNumber()
 
+		// meta description embeds the live clip count
+		if (staticDetails.meta.description) {
+			staticDetails.meta.description = staticDetails.meta.description.replace(
+				/[\d,]+ premium/,
+				'<count> premium',
+			)
+		}
+
+		expectCurrentCopyrightYear(staticDetails.meta)
 		expect(staticDetails).toMatchSnapshot()
 		expect(mockClient.fetch).toHaveBeenCalledTimes(1)
 	})

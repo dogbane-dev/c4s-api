@@ -40,7 +40,7 @@ describe('single clip', () => {
 
 	it('throws clip not found error when fetching without studio ID', async () => {
 		const mockClient = getMockClient()
-		expect(() =>
+		await expect(
 			baseGetC4SClip(
 				{
 					id: 123,
@@ -48,7 +48,7 @@ describe('single clip', () => {
 				},
 				mockClient,
 			),
-		).toThrowError(C4SClipNotFoundError)
+		).rejects.toThrowError(C4SClipNotFoundError)
 		// client's fetch not called
 		expect(mockClient.fetch).toHaveBeenCalledTimes(0)
 	})
@@ -168,9 +168,9 @@ describe('single clip', () => {
 		expect(mockClient.fetch).toHaveBeenCalledTimes(1)
 	})
 
-	it('throws error if clip is not found', () => {
+	it('throws error if clip is not found', async () => {
 		const mockClient = getMockClient()
-		expect(() =>
+		await expect(
 			baseGetC4SClip(
 				{
 					id: 123,
@@ -180,13 +180,13 @@ describe('single clip', () => {
 				},
 				mockClient,
 			),
-		).toThrowError(C4SClipNotFoundError)
+		).rejects.toThrowError(C4SClipNotFoundError)
 		expect(mockClient.fetch).toHaveBeenCalledTimes(1)
 	})
 
-	it('throws error if studio is not found', () => {
+	it('throws error if studio is not found', async () => {
 		const mockClient = getMockClient()
-		expect(() =>
+		await expect(
 			baseGetC4SClip(
 				{
 					id: 29869933,
@@ -196,13 +196,13 @@ describe('single clip', () => {
 				},
 				mockClient,
 			),
-		).toThrowError(C4SStudioNotFoundError)
+		).rejects.toThrowError(C4SStudioNotFoundError)
 		expect(mockClient.fetch).toHaveBeenCalledTimes(1)
 	})
 
-	it('throws error if clip has been removed due to studio removal', () => {
+	it('throws error if clip has been removed due to studio removal', async () => {
 		const mockClient = getMockClient()
-		expect(() =>
+		await expect(
 			baseGetC4SClip(
 				{
 					id: 32768163,
@@ -213,7 +213,7 @@ describe('single clip', () => {
 				},
 				mockClient,
 			),
-		).toThrowError(C4SClipNotFoundError)
+		).rejects.toThrowError(C4SClipNotFoundError)
 		expect(mockClient.fetch).toHaveBeenCalledTimes(1)
 	})
 

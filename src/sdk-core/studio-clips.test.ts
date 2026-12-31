@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import { StudioClipSearchResponseSchema } from '../open-api/zod'
-import { expectMatchesSchema, getMockClient } from '../utils/testing'
+import {
+	expectCurrentCopyrightYear,
+	expectMatchesSchema,
+	getMockClient,
+} from '../utils/testing'
 import { baseGetC4SStudioClips } from './studio-clips'
 
 describe('studio clips', () => {
@@ -10,7 +14,7 @@ describe('studio clips', () => {
 			{
 				id: 254031,
 				language: 'en',
-				slug: 'tatti-roana-bondage',
+				slug: 'tatti-roana',
 				page: 1,
 				sort: 'recommended',
 				categoryId: 0,
@@ -42,6 +46,7 @@ describe('studio clips', () => {
 		expect(classicWidgetExperimentActive).toBeBoolean()
 
 		expect(staticDetails).toBeDefined()
+		expectCurrentCopyrightYear(staticDetails.meta)
 		expect(staticDetails).toMatchSnapshot()
 		expect(mockClient.fetch).toHaveBeenCalledTimes(1)
 	})
@@ -84,6 +89,7 @@ describe('studio clips', () => {
 		expect(classicWidgetExperimentActive).toBeBoolean()
 
 		expect(staticDetails).toBeDefined()
+		expectCurrentCopyrightYear(staticDetails.meta)
 		expect(staticDetails).toMatchSnapshot()
 		expect(mockClient.fetch).toHaveBeenCalledTimes(1)
 	})
@@ -126,6 +132,7 @@ describe('studio clips', () => {
 		expect(classicWidgetExperimentActive).toBeBoolean()
 
 		expect(staticDetails).toBeDefined()
+		expectCurrentCopyrightYear(staticDetails.meta)
 		expect(staticDetails).toMatchSnapshot()
 		expect(mockClient.fetch).toHaveBeenCalledTimes(1)
 	})
@@ -136,7 +143,7 @@ describe('studio clips', () => {
 			{
 				id: 254031,
 				language: 'en',
-				slug: 'tatti-roana-bondage',
+				slug: 'tatti-roana',
 				page: 1,
 				sort: 'recommended',
 				categoryId: 0,
@@ -197,6 +204,7 @@ describe('studio clips', () => {
 		expect(classicWidgetExperimentActive).toBeBoolean()
 
 		expect(staticDetails).toBeDefined()
+		expectCurrentCopyrightYear(staticDetails.meta)
 		expect(staticDetails).toMatchSnapshot()
 		expect(mockClient.fetch).toHaveBeenCalledTimes(2)
 	})
@@ -209,7 +217,7 @@ describe('studio clips', () => {
 			{
 				id: 254031,
 				language: 'en',
-				slug: 'tatti-roana-bondage',
+				slug: 'tatti-roana',
 				page: 1,
 				sort: 'recommended',
 				categoryId: 0,
@@ -245,5 +253,22 @@ describe('studio clips', () => {
 		expect(staticDetails).toBeDefined()
 
 		expect(mockClient.fetch).toHaveBeenCalledTimes(1)
+	})
+
+	it('keeps search term when slug is not provided', async () => {
+		const mockClient = getMockClient()
+		const result = await baseGetC4SStudioClips(
+			{ id: 254031, language: 'en', search: 'ball gag' },
+			mockClient,
+		)
+
+		const { keyword } = expectMatchesSchema(
+			result,
+			StudioClipSearchResponseSchema,
+			'Studio clip search response',
+		)
+
+		expect(keyword).toBe('ball gag')
+		expect(mockClient.fetch).toHaveBeenCalledTimes(2)
 	})
 })

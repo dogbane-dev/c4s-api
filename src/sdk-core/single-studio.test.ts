@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import { C4SStudioNotFoundError } from '../client/utils'
 import { SingleStudioResponseSchema } from '../open-api/zod'
 import {
+	expectCurrentCopyrightYear,
 	expectMatchesSchema,
 	getMockC4SMethodClient,
 	getMockClient,
@@ -26,7 +27,7 @@ describe('single studio', () => {
 			{
 				id: 254031,
 				language: 'en',
-				slug: 'tatti-roana-bondage',
+				slug: 'tatti-roana',
 			},
 			mockClient,
 		)
@@ -55,6 +56,7 @@ describe('single studio', () => {
 		expect(classicWidgetExperimentActive).toBeBoolean()
 
 		expect(staticDetails).toBeDefined()
+		expectCurrentCopyrightYear(staticDetails.meta)
 		expect(staticDetails).toMatchSnapshot()
 		expect(mockClient.fetch).toHaveBeenCalledTimes(1)
 	})
@@ -96,6 +98,7 @@ describe('single studio', () => {
 		expect(classicWidgetExperimentActive).toBeBoolean()
 
 		expect(staticDetails).toBeDefined()
+		expectCurrentCopyrightYear(staticDetails.meta)
 		expect(staticDetails).toMatchSnapshot()
 		expect(mockClient.fetch).toHaveBeenCalledTimes(1)
 	})
@@ -135,28 +138,29 @@ describe('single studio', () => {
 		expect(classicWidgetExperimentActive).toBeBoolean()
 
 		expect(staticDetails).toBeDefined()
+		expectCurrentCopyrightYear(staticDetails.meta)
 		expect(staticDetails).toMatchSnapshot()
 		expect(mockClient.fetch).toHaveBeenCalledTimes(2)
 	})
 
-	it('throws error if studio is not found', () => {
+	it('throws error if studio is not found', async () => {
 		const mockClient = getMockClient()
-		expect(() =>
+		await expect(
 			baseGetC4SStudio(
 				{
 					id: 1, // not right / real
-					slug: 'tatti-roana-bondage',
+					slug: 'tatti-roana',
 					language: 'en',
 				},
 				mockClient,
 			),
-		).toThrowError(C4SStudioNotFoundError)
+		).rejects.toThrowError(C4SStudioNotFoundError)
 		expect(mockClient.fetch).toHaveBeenCalledTimes(1)
 	})
 
-	it('throws error if studio no longer exists', () => {
+	it('throws error if studio no longer exists', async () => {
 		const mockClient = getMockClient()
-		expect(() =>
+		await expect(
 			baseGetC4SStudio(
 				// studio was removed as far as I can tell
 				{
@@ -166,7 +170,7 @@ describe('single studio', () => {
 				},
 				mockClient,
 			),
-		).toThrowError(C4SStudioNotFoundError)
+		).rejects.toThrowError(C4SStudioNotFoundError)
 		expect(mockClient.fetch).toHaveBeenCalledTimes(1)
 	})
 })

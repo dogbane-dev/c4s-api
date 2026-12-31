@@ -9,6 +9,39 @@ import {
 const isResponseFromCurrentRealm = (value: unknown): boolean =>
 	value instanceof Response
 
+const STUDIO_CLIPS_SCHEMA_PATH =
+	'/{language}/studio/{studioId}/{studioSlug}/{category}/{page}/{sort}/Limit24/search/{search}'
+
+// When a studio slug is missing or outdated, the site redirects to the bare
+// studio page, dropping category, page, sort, and search. Keep the requested
+// path and only swap in the corrected slug.
+const getRedirectPathname = (
+	schemaPath: string,
+	requestPathname: string,
+	remixRedirect: string,
+): string => {
+	if (schemaPath !== STUDIO_CLIPS_SCHEMA_PATH) return remixRedirect
+
+	const redirectMatch = remixRedirect.match(
+		/^(?:\/[a-z-]+)?\/studio\/(\d+)\/([^/?#]+)\/?$/i,
+	)
+	const requestMatch = requestPathname.match(
+		/^((?:\/[a-z-]+)?\/studio\/(\d+)\/)([^/]+)(\/.+)$/i,
+	)
+	if (!redirectMatch || !requestMatch) return remixRedirect
+
+	const [, redirectStudioId, redirectSlug] = redirectMatch
+	const [, prefix, studioId, slug, rest] = requestMatch
+
+	// same slug means the slug was not the problem - follow the redirect as is,
+	// otherwise the same request would be repeated forever
+	if (redirectStudioId !== studioId || redirectSlug === slug) {
+		return remixRedirect
+	}
+
+	return `${prefix}${redirectSlug}${rest}`
+}
+
 // recursively follow redirects
 const handleRedirect = async (
 	schemaPath: string,
@@ -55,7 +88,7 @@ const handleRedirect = async (
 	}
 
 	const url = new URL(request.url)
-	url.pathname = remixRedirect
+	url.pathname = getRedirectPathname(schemaPath, url.pathname, remixRedirect)
 	const newUrl = url.toString()
 	const newRequest = new Request(newUrl, request)
 	const newResponse = await fetch(newRequest)
